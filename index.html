@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okoye John Chukwuemeka, web developer</title>
+<meta name="claude:search" content="A portfolio page for web developer Okoye John Chukwuemeka. Thousands of glowing particles form words, change as you scroll and scatter at your touch. It lists projects, a read-aloud demo and contacts.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ff;--ink:#14082e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b0d38;--ink:#f3f0ff}}
+:root[data-theme=dark]{--bg:#1b0d38;--ink:#f3f0ff}
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font:400 1rem/1.7 Unbounded,system-ui,sans-serif}
+canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+.story{margin-top:-100vh;margin-top:-100svh;position:relative;pointer-events:none}
+.story section{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 1.5rem 4rem}
+.story p{max-width:26ch;font-size:1.15rem}
+.rest{background:#000;color:#fff;padding:4rem 1.25rem;position:relative}
+.in{max-width:52rem;margin:auto}
+h2{font-size:clamp(1.6rem,6vw,3rem);line-height:1.15;margin-bottom:1.5rem}
+h3{margin-top:2.5rem;font-size:1.3rem}
+a{color:inherit}
+textarea{width:100%;min-height:6rem;font:inherit;color:inherit;background:transparent;border:2px solid;border-radius:1rem;padding:1rem;margin:1rem 0}
+.btn{display:inline-block;font:800 .9rem Unbounded,system-ui,sans-serif;background:linear-gradient(90deg,#ff4ecd,#ffb13d);color:#14082e;border:0;border-radius:99px;padding:1rem 1.5rem;text-decoration:none;margin:0 .5rem .8rem 0;cursor:pointer}
+:focus-visible{outline:3px solid #ff4ecd;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<h1 class="sr">Okoye John Chukwuemeka, web developer and poster designer</h1>
+<div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="story">
+<section><p>Press and hold. Then scroll.</p></section>
+<section><p>I build websites with HTML, CSS and JavaScript.</p></section>
+<section><p>I design posters that get your message seen.</p></section>
+<section><p>I’m based in Enugu. Let’s make yours next.</p></section>
+</div>
+</div>
+<div class="rest"><div class="in">
+<h2>Selected work</h2>
+<h3>Speak in Color</h3>
+<p>A group project: a text-to-speech website using the Web Speech API. Try that browser feature here.</p>
+<textarea id="say" aria-label="Text to read aloud">Hello! Let’s build something great together.</textarea>
+<button class="btn" id="speak">Read it aloud</button>
+<h3>Birthday project</h3>
+<p>From my web development course. <a href="https://okoye794.github.io/birthday-project" target="_blank" rel="noopener">Visit it on GitHub Pages</a></p>
+<h2 style="margin-top:4rem">Have a project in mind?</h2>
+<a class="btn" href="https://wa.me/2348149827912" target="_blank" rel="noopener">Message me on WhatsApp</a>
+<a class="btn" href="tel:+2348025432377">Call 0802 5432 377</a>
+</div></div>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const words=['OKOYE','</>','POSTERS','HIRE ME'],hues=[320,185,40,275];
+let W,H,shapes=[],P=[],cur=0,mx=-999,my=-999,hold=false,timer;
+function release(){clearTimeout(timer);if(hold){hold=false;P.forEach(p=>{p.vx+=(Math.random()-.5)*60;p.vy+=(Math.random()-.5)*60})}}
+c.addEventListener('contextmenu',e=>e.preventDefault());
+c.addEventListener('pointerdown',()=>{if(!calm)timer=setTimeout(()=>{hold=true;mx=my=-999},300)});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,release));
+const N=3200;
+function shape(t){const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.font='800 100px Unbounded,sans-serif';const s=Math.min(100*W*.9/x.measureText(t).width,H*.35);x.font=`800 ${s}px Unbounded,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,W/2,H*.25);const d=x.getImageData(0,0,W,H).data,pts=[];for(let j=0;j<H;j+=3)for(let i=0;i<W;i+=3)if(d[(j*W+i)*4+3]>128)pts.push([i,j]);return pts.sort(()=>Math.random()-.5)}
+function size(){const w=c.clientWidth,h=c.clientHeight;if(w===W&&Math.abs(h-H)<120)return;W=c.width=w;H=c.height=h;shapes=words.map(shape)}
+function hole(){const y=H*.6,R=Math.min(W,H)*(hold?.13:.2),n=calm?0:performance.now()/1000;g.save();
+for(let i=0;i<90;i++){g.fillStyle='rgba(255,255,255,.5)';g.fillRect((i*137.5)%W,(i*i*53.3)%H,1.3,1.3)}
+const glow=g.createRadialGradient(W/2,y,R,W/2,y,R*2.6);glow.addColorStop(0,'rgba(255,140,40,.35)');glow.addColorStop(1,'rgba(255,80,0,0)');g.fillStyle=glow;g.fillRect(0,0,W,H);
+function disk(from,to){for(let j=0;j<6;j++){g.strokeStyle=`rgba(255,${120+j*22},${40+j*25},.55)`;g.lineWidth=3;g.setLineDash([R*(.8+j*.2),R*.25]);g.lineDashOffset=-n*(90-j*10);g.beginPath();g.ellipse(W/2,y,R*(2.4-j*.22),R*(.55-j*.04),-.12,from,to);g.stroke()}}
+disk(Math.PI,Math.PI*2);g.setLineDash([]);g.shadowColor='#ff9a3d';g.shadowBlur=40;g.fillStyle='#000';g.strokeStyle='#ffd9a0';g.lineWidth=2.5;g.beginPath();g.arc(W/2,y,R,0,7);g.fill();g.stroke();g.shadowBlur=0;disk(0,Math.PI);g.restore()}
+function frame(){
+cur=Math.max(0,Math.min(3,Math.round(scrollY/H)));
+g.fillStyle=calm?'#000':'rgba(0,0,0,.6)';g.fillRect(0,0,W,H);hole();
+const S=shapes[cur];
+P.forEach((p,i)=>{let t=S[i%S.length]||[W/2,H/2];const now=performance.now()/1000,z=(i%9-4)*7,a=Math.sin(now*.8)*.08,u=t[0]-W/2;t=[W/2+u*Math.cos(a)+z*Math.sin(a),t[1]];
+if(hold){const f=1-((i*.618+now*.28)%1),R=Math.min(W,H),r=R*.11+f*f*R*.55,q=i*2.39996+now*1.2+(1-f)*(1-f)*7,x=W/2+Math.cos(q)*r,y=H*.6+Math.sin(q)*r*.42,e=f>.96?1:.3;p.x+=(x-p.x)*e;p.y+=(y-p.y)*e;p.vx=p.vy=0;t=[p.x,p.y]}
+if(calm){p.x=t[0];p.y=t[1]}else{
+p.vx+=(t[0]-p.x)*.012;p.vy+=(t[1]-p.y)*.012;
+const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<80&&d){p.vx+=dx/d*(80-d)*.09;p.vy+=dy/d*(80-d)*.09}
+p.vx*=.78;p.vy*=.78;p.x+=p.vx;p.y+=p.vy}
+g.fillStyle=`hsl(${hues[cur]+p.x/W*30} 100% 82%)`;if(hold)g.fillStyle=`hsl(${20+i%30} 100% ${55+i%35}%)`;
+const k=2.4+z*Math.cos(a)*.04;g.fillRect(p.x,p.y,k,k)});
+requestAnimationFrame(frame)}
+function point(e){const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}
+addEventListener('pointermove',point);
+addEventListener('pointerdown',e=>{point(e);if(calm)return;P.forEach(p=>{const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy)||1,f=Math.max(0,220-d)/9;p.vx+=dx/d*f;p.vy+=dy/d*f})});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{mx=my=-999}));
+document.fonts.load('800 100px Unbounded').catch(()=>{}).then(()=>{size();P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0}));addEventListener('resize',size);frame()});
+document.getElementById('speak').onclick=e=>{if(!window.speechSynthesis){e.target.textContent='Not supported here. Try Chrome';return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById('say').value))};
+</script>
+</body>
+</html>
